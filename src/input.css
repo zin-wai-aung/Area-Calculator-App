@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@source "../node_modules/preline/dist/*.js";
+@source "../**/*.php";
+
+@import "preline/variants.css";
