@@ -41,7 +41,6 @@
     </div>
 
     <!-- Navigation -->
-    <!-- Navigation -->
     <nav class="flex-1 px-4 py-6">
 
       <p class="px-3 mb-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
@@ -51,9 +50,9 @@
       <div class="space-y-1">
 
         <!-- Area Calculator -->
-        <a href="index.php"
+        <a href="area.php"
           class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition
-      <?= basename($_SERVER['PHP_SELF']) === 'area-calculator.php'
+      <?= basename($_SERVER['PHP_SELF']) === 'area.php'
         ? 'bg-blue-50 text-blue-600'
         : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' ?>">
 
@@ -69,7 +68,7 @@
         <!-- Record Lists -->
         <a href="record-list.php"
           class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition
-      <?= basename($_SERVER['PHP_SELF']) === 'record-lists.php'
+      <?= basename($_SERVER['PHP_SELF']) === 'record-list.php'
         ? 'bg-blue-50 text-blue-600'
         : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' ?>">
 
@@ -83,9 +82,9 @@
 
 
         <!-- Exchange Calculator -->
-        <a href="other.php"
+        <a href="exchange.php"
           class="flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition
-      <?= basename($_SERVER['PHP_SELF']) === 'other.php'
+      <?= basename($_SERVER['PHP_SELF']) === 'exchange.php'
         ? 'bg-blue-50 text-blue-600'
         : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900' ?>">
 
