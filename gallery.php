@@ -21,8 +21,15 @@
   ?>
 
   <div class=" columns-3 gap-3 mt-5">
-    <?php foreach($photos as $photo) : ?>
-      <img src="photos/<?= $photo ?>" alt="" class="mb-3">
+    <?php foreach ($photos as $photo) : ?>
+
+      <div class="group relative inline-block m-1">
+        <img src="photos/<?= $photo ?>" alt="" class="rounded-lg">
+        <a onclick="return confirm('Are you sure to delete? ')" href="./gallery-photo-delete.php?file_name=<?= $photo ?>" class="absolute bottom-0 left-24 mb-3 py-3 px-4 hidden pointer-events-none group-hover:pointer-events-auto group-hover:inline-flex bg-red-100 items-center gap-x-2 text-sm font-medium rounded-lg border border-red-500 text-red-500 hover:border-red-400 hover:text-red-400 focus:outline-hidden focus:border-red-400 focus:text-red-400 disabled:opacity-50 disabled:pointer-events-none">
+          Delete
+        </a>
+      </div>
+
     <?php endforeach ?>
   </div>
 

@@ -9,7 +9,14 @@
     --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
+    --color-red-100: oklch(93.6% 0.032 17.717);
+    --color-red-300: oklch(80.8% 0.114 19.571);
+    --color-red-400: oklch(70.4% 0.191 22.216);
+    --color-red-500: oklch(63.7% 0.237 25.331);
     --color-red-600: oklch(57.7% 0.245 27.325);
+    --color-amber-500: oklch(76.9% 0.188 70.08);
+    --color-yellow-400: oklch(85.2% 0.199 91.936);
+    --color-yellow-500: oklch(79.5% 0.184 86.047);
     --color-green-600: oklch(62.7% 0.194 149.214);
     --color-blue-50: oklch(97% 0.014 254.604);
     --color-blue-500: oklch(62.3% 0.214 259.815);
@@ -210,6 +217,9 @@
   }
 }
 @layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
   .collapse {
     visibility: collapse;
   }
@@ -272,8 +282,47 @@
   .top-full {
     top: 100%;
   }
+  .right-0 {
+    right: 0px;
+  }
+  .bottom-0 {
+    bottom: 0px;
+  }
   .bottom-full {
     bottom: 100%;
+  }
+  .left-0 {
+    left: 0px;
+  }
+  .left-1 {
+    left: var(--spacing);
+  }
+  .left-1\/2 {
+    left: calc(1 / 2 * 100%);
+  }
+  .left-1\/3 {
+    left: calc(1 / 3 * 100%);
+  }
+  .left-2\/2 {
+    left: calc(2 / 2 * 100%);
+  }
+  .left-2\/3 {
+    left: calc(2 / 3 * 100%);
+  }
+  .left-5 {
+    left: calc(var(--spacing) * 5);
+  }
+  .left-10 {
+    left: calc(var(--spacing) * 10);
+  }
+  .left-16 {
+    left: calc(var(--spacing) * 16);
+  }
+  .left-20 {
+    left: calc(var(--spacing) * 20);
+  }
+  .left-24 {
+    left: calc(var(--spacing) * 24);
   }
   .z-50 {
     z-index: 50;
@@ -308,6 +357,9 @@
       max-width: 96rem;
     }
   }
+  .m-1 {
+    margin: var(--spacing);
+  }
   .mx-1\.5 {
     margin-inline: calc(var(--spacing) * 1.5);
   }
@@ -319,6 +371,9 @@
   }
   .mx-auto {
     margin-inline: auto;
+  }
+  .my-1 {
+    margin-block: var(--spacing);
   }
   .my-2 {
     margin-block: calc(var(--spacing) * 2);
@@ -350,6 +405,9 @@
   .mt-5 {
     margin-top: calc(var(--spacing) * 5);
   }
+  .mb-0 {
+    margin-bottom: 0px;
+  }
   .mb-1 {
     margin-bottom: var(--spacing);
   }
@@ -361,6 +419,9 @@
   }
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
   }
   .mb-6 {
     margin-bottom: calc(var(--spacing) * 6);
@@ -476,9 +537,6 @@
   }
   .max-w-full {
     max-width: 100%;
-  }
-  .max-w-sm {
-    max-width: var(--container-sm);
   }
   .min-w-24 {
     min-width: calc(var(--spacing) * 24);
@@ -649,14 +707,23 @@
   .border-gray-300 {
     border-color: var(--color-gray-300);
   }
+  .border-red-500 {
+    border-color: var(--color-red-500);
+  }
   .border-transparent {
     border-color: transparent;
   }
   .border-white {
     border-color: var(--color-white);
   }
+  .border-yellow-500 {
+    border-color: var(--color-yellow-500);
+  }
   .border-t-transparent {
     border-top-color: transparent;
+  }
+  .bg-amber-500 {
+    background-color: var(--color-amber-500);
   }
   .bg-blue-50 {
     background-color: var(--color-blue-50);
@@ -673,14 +740,17 @@
   .bg-gray-200 {
     background-color: var(--color-gray-200);
   }
-  .bg-gray-300 {
-    background-color: var(--color-gray-300);
-  }
   .bg-gray-900\/50 {
     background-color: color-mix(in srgb, oklch(21% 0.034 264.665) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-gray-900) 50%, transparent);
     }
+  }
+  .bg-red-100 {
+    background-color: var(--color-red-100);
+  }
+  .bg-red-300 {
+    background-color: var(--color-red-300);
   }
   .bg-transparent {
     background-color: transparent;
@@ -861,11 +931,17 @@
   .text-green-600 {
     color: var(--color-green-600);
   }
+  .text-red-500 {
+    color: var(--color-red-500);
+  }
   .text-red-600 {
     color: var(--color-red-600);
   }
   .text-white {
     color: var(--color-white);
+  }
+  .text-yellow-500 {
+    color: var(--color-yellow-500);
   }
   .lowercase {
     text-transform: lowercase;
@@ -917,6 +993,14 @@
     --tw-duration: 500ms;
     transition-duration: 500ms;
   }
+  @media (hover: hover) {
+    :is(:where(.group):hover .group-hover\:pointer-events-auto) {
+      pointer-events: auto;
+    }
+    :is(:where(.group):hover .group-hover\:inline-flex) {
+      display: inline-flex;
+    }
+  }
   .file\:me-4::file-selector-button {
     margin-inline-end: calc(var(--spacing) * 4);
   }
@@ -924,14 +1008,8 @@
     border-style: var(--tw-border-style);
     border-width: 0px;
   }
-  .file\:bg-gray-200::file-selector-button {
-    background-color: var(--color-gray-200);
-  }
   .file\:bg-gray-300::file-selector-button {
     background-color: var(--color-gray-300);
-  }
-  .file\:bg-gray-400::file-selector-button {
-    background-color: var(--color-gray-400);
   }
   .file\:px-4::file-selector-button {
     padding-inline: calc(var(--spacing) * 4);
@@ -952,6 +1030,12 @@
     z-index: 1;
   }
   @media (hover: hover) {
+    .hover\:border-red-400:hover {
+      border-color: var(--color-red-400);
+    }
+    .hover\:border-yellow-400:hover {
+      border-color: var(--color-yellow-400);
+    }
     .hover\:bg-blue-700:hover {
       background-color: var(--color-blue-700);
     }
@@ -967,6 +1051,9 @@
     .hover\:text-gray-900:hover {
       color: var(--color-gray-900);
     }
+    .hover\:text-red-400:hover {
+      color: var(--color-red-400);
+    }
   }
   .focus\:z-10:focus {
     z-index: 10;
@@ -974,11 +1061,23 @@
   .focus\:border-blue-500:focus {
     border-color: var(--color-blue-500);
   }
+  .focus\:border-red-400:focus {
+    border-color: var(--color-red-400);
+  }
+  .focus\:border-yellow-400:focus {
+    border-color: var(--color-yellow-400);
+  }
   .focus\:bg-gray-100:focus {
     background-color: var(--color-gray-100);
   }
   .focus\:text-gray-600:focus {
     color: var(--color-gray-600);
+  }
+  .focus\:text-red-400:focus {
+    color: var(--color-red-400);
+  }
+  .focus\:text-yellow-400:focus {
+    color: var(--color-yellow-400);
   }
   .focus\:ring-1:focus {
     --tw-ring-shadow: var(--tw-ring-inset, ) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
